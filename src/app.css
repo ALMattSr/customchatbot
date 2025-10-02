@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin "daisyui";
+/* check the daisyui theme docs here: https://daisyui.com/docs/themes/ */
+
+/* without customizing the theme, you can just use this: */
+@plugin "daisyui" {
+	themes:
+		light --default,
+		dark --prefersdark,
+		cupcake;
+}
+
+/* if you want to customize the theme, you can do this: */
+@plugin "daisyui/theme" {
+	name: 'light'; /* name of the theme */
+	default: true;
+	/* --color-primary: #fedd03; */
+	/* --color-secondary: #dff25f; */
+	/* --color-accent: #70cdde; */
+	/* --color-success: #6bbd44; */
+	/* --color-success: #dff25f; */
+	/* --color-primary-content: #000; */
+	/* --color-secondary-content: #000; */
+	/* --color-base-100: #fff0e8; */
+}
+
+/* this is for adding custom styles to the theme, aka not just changing the built-in colors, etc. */
+/* youll likely want to delete what i hvae below */
+[data-theme='light'] {
+	.btn-primary,
+	.btn-secondary,
+	.btn-accent,
+	.btn-warning,
+	.btn-success,
+	.btn-error {
+		border: 3px solid black;
+		box-shadow: 4px 4px 0px 0px black;
+	}
+
+	.neo-box {
+		border: 3px solid black;
+		box-shadow: 4px 4px 0px 0px black;
+	}
+}
